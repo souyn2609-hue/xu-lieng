@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C1A14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Xu liêng">
+<title>Xu liêng</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0C1A14;--card:#132A20;--line:#1F3B2E;--line2:#2A4537;--ink:#F3F1E8;--mute:#9FB8AA;--gold:#F2C14E;--gold2:#F7D57E;--red:#FF9C8A;--red2:#FFB4A6}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,sans-serif;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);user-select:none;-webkit-user-select:none}
+.num{font-family:'Space Grotesk',Inter,sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input{font:inherit;user-select:text;-webkit-user-select:text}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.scr{position:absolute;inset:0;padding:calc(16px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));display:none;flex-direction:column;gap:12px;max-width:560px;margin:0 auto}
+.scr.on{display:flex}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.eyebrow{font-size:12px;color:var(--mute)}
+h1{margin:0;font:700 26px/1.1 'Space Grotesk',sans-serif}
+.btn{height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:var(--card);display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#E7E3D3}
+.ib{width:44px;padding:0;justify-content:center}
+</style>
+</head>
+<body>
+<style>
+.total{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-radius:14px;border:1px solid #2D6A4D;background:#15372A;color:#A7F0C4;transition:background .2s}
+.total.bad{background:#3A1D19;color:var(--red2);border-color:#7A3329}
+.total b{font:700 22px 'Space Grotesk',sans-serif}
+.steps{display:flex;align-items:center;gap:8px}
+.steps .g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;flex:1}
+.steps button,.steps input{height:40px;border-radius:10px;font-size:14px;font-weight:700;border:1px solid var(--line2);background:var(--card);color:#C9D6CD;width:100%;text-align:center;padding:0}
+.steps button[aria-pressed=true],.steps input.on{background:var(--gold);color:#2A1F05;border-color:var(--gold)}
+.steps input::placeholder{color:#7E9A8B}
+.list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:4px;overscroll-behavior:contain}
+.p{display:flex;align-items:center;gap:8px;padding:9px 9px 9px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.p .nm{flex:1;display:flex;flex-direction:column}
+.p .nm b{font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p .nm span{font-size:12.5px;color:#86A394}
+.p .nm span.up{color:#E9C766}.p .nm span.dn{color:#F59A88}
+.pm{width:52px;height:52px;border-radius:14px;font-size:28px;font-weight:600;line-height:1;flex:none;transition:transform .08s}
+.pm:active{transform:scale(.92)}
+.mi{border:1px solid #5A2E28;background:#3A1D19;color:var(--red2)}
+.pl{border:1px solid #6B5520;background:#3A2F12;color:var(--gold2)}
+.sc{width:68px;text-align:center;font-size:24px;font-weight:700;flex:none}
+.sc.up{color:var(--gold2)}.sc.dn{color:var(--red)}
+.del{width:44px;height:44px;border-radius:12px;border:1px solid #5A2E28;background:#3A1D19;color:var(--red2);flex:none;display:none;align-items:center;justify-content:center}
+.edit .del{display:inline-flex}.edit .pm{display:none}
+.nmIn{display:none;height:40px;border-radius:10px;border:1px solid var(--line2);background:#0F2219;color:var(--ink);padding:0 10px;font-size:16px;width:100%}
+.edit .nmIn{display:block}.edit .nm b{display:none}
+.add{display:flex;gap:8px}
+.add input{flex:1;height:48px;border-radius:14px;border:1px dashed #2F5242;background:transparent;color:var(--ink);padding:0 14px;font-size:16px}
+.add input::placeholder{color:#7E9A8B}
+.foot{display:flex;flex-direction:column;gap:8px}
+.cd{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:999px}
+.go{height:56px;border-radius:16px;border:0;background:var(--gold);color:#2A1F05;font-size:17px;font-weight:700}
+.empty{color:#86A394;text-align:center;padding:30px 10px;font-size:15px}
+</style>
+<section class="scr on" id="main" aria-label="Bàn chơi">
+  <div class="top">
+    <div><div class="eyebrow">TÍNH XU LIÊNG</div><h1 class="num" id="roundT">Ván 1</h1></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn ib" id="undoBtn" aria-label="Hoàn tác lần bấm cuối"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+      <button class="btn ib" id="editBtn" aria-label="Sửa người chơi" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+      <button class="btn" id="histBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg>Lịch sử</button>
+    </div>
+  </div>
+  <div class="total" id="total"><span id="totalL">Tổng xu cả bàn</span><b class="num" id="totalV">0 ✓</b></div>
+  <div class="steps"><span class="eyebrow" style="white-space:nowrap;font-size:13px">Mỗi lần bấm</span>
+    <div class="g" id="steps"><button data-v="1">1</button><button data-v="5">5</button><button data-v="10">10</button><button data-v="50">50</button><input id="stepIn" class="num" type="number" inputmode="numeric" min="1" placeholder="Khác" aria-label="Số xu tự chọn"></div>
+  </div>
+  <div class="list" id="list"></div>
+  <div class="foot">
+    <div class="cd"><span id="cdT">Chờ cộng trừ…</span><span id="chT"></span></div>
+    <div class="bar"><i id="barI"></i></div>
+    <button class="go" id="finish">Xong ván</button>
+  </div>
+</section>
+
+<style>
+#warn{background:radial-gradient(circle at 50% 30%,#4A1712 0%,#200A08 75%);max-width:none;animation:glow 1.1s ease-in-out infinite;z-index:5}
+@keyframes glow{0%,100%{box-shadow:inset 0 0 40px 6px rgba(255,92,72,.55)}50%{box-shadow:inset 0 0 110px 30px rgba(255,92,72,1)}}
+.wi{width:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px;height:100%}
+.wh{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding-top:5vh}
+.wh h2{margin:0;font:700 34px 'Space Grotesk',sans-serif;color:#FFD9D1}
+.wh p{margin:0;color:#FFC2B6;font-size:15px}
+.wbig{font:700 64px/1 'Space Grotesk',sans-serif;color:#FF8A75}
+.wl{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:16px;background:rgba(0,0,0,.3);border:1px solid #6B2A22;overflow-y:auto;flex:1;min-height:80px}
+.wl div{display:flex;justify-content:space-between;padding:7px 4px;font-size:16px}
+.wl b.up{color:var(--gold2)}.wl b.dn{color:var(--red2)}.wl b.z{color:#FFD24D}
+.wb{display:flex;flex-direction:column;gap:10px}
+.fix{height:56px;border-radius:16px;border:0;background:#FF8A75;color:#2B0905;font-size:17px;font-weight:700}
+.anyway{height:48px;border-radius:14px;border:1px solid #6B2A22;background:transparent;color:#FFC2B6;font-size:15px;font-weight:600}
+</style>
+<section class="scr" id="warn" role="alertdialog" aria-labelledby="wT">
+  <div class="wi">
+    <div class="wh">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#FF8A75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      <h2 id="wT">Chưa cân!</h2>
+      <p>Tổng xu của mọi người đang lệch</p>
+      <div class="wbig num" id="wV">+0</div>
+      <p style="font-size:14px;color:#E8A89B">Chắc có người quên cộng hoặc quên trừ. Kiểm tra lại <span id="wR">ván 1</span>:</p>
+    </div>
+    <div class="wl" id="wl"></div>
+    <div class="wb"><button class="fix" id="fix">Sửa lại</button><button class="anyway" id="anyway">Vẫn lưu ván này</button></div>
+  </div>
+</section>
+
+<style>
+.hl{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.hc{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.hc.bad{border-color:#7A3329}
+.hc .r{display:flex;justify-content:space-between;align-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#3A2F12;color:var(--gold2);white-space:nowrap}
+.tag.dn{background:#3A1D19;color:var(--red2)}
+.hs{font-size:12.5px;font-weight:600;color:#8FD9AE}.hc.bad .hs{color:var(--red)}
+.hfoot{display:flex;gap:8px;flex-wrap:wrap}
+.hfoot .btn{flex:1;justify-content:center}
+.modal{position:fixed;inset:0;background:rgba(3,8,6,.75);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.on{display:flex}
+.box{background:#132A20;border:1px solid var(--line2);border-radius:18px;padding:20px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px}
+.box h3{margin:0;font-size:18px}.box p{margin:0;color:var(--mute);font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;background:#1E3A2C;border:1px solid #3F7A5A;color:#CFF5DD;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;pointer-events:none;transition:.25s;z-index:20;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<section class="scr" id="hist" aria-label="Lịch sử các ván">
+  <div class="top" style="justify-content:flex-start;gap:10px">
+    <button class="btn ib" id="back" aria-label="Quay lại bàn chơi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <h1 style="font-size:24px">Lịch sử các ván</h1>
+  </div>
+  <div class="hl" id="hl"></div>
+  <div class="hfoot">
+    <button class="btn" id="newGame">Chơi lại từ đầu</button>
+  </div>
+</section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT">
+  <div class="box">
+    <h3 id="mT">Chơi lại từ đầu?</h3>
+    <p>Xu của mọi người về 0, lịch sử các ván bị xóa. Danh sách người chơi được giữ lại.</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="mNo">Hủy</button><button class="btn" id="mYes" style="background:#3A1D19;border-color:#7A3329;color:#FFB4A6">Chơi lại</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const LS = 'xu-lieng-v1', IDLE = 15000;
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
+let S = { players: [], round: 1, deltas: {}, history: [], step: 10, taps: [] };
+try { const d = JSON.parse(localStorage.getItem(LS) || 'null'); if (d && Array.isArray(d.players)) S = Object.assign(S, d); } catch (e) {}
+if (!S.players.length) S.players = [{ id: 1, name: 'Người 1', score: 0 }, { id: 2, name: 'Người 2', score: 0 }, { id: 3, name: 'Người 3', score: 0 }];
+const save = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} };
+let lastTouch = 0, dirty = Object.keys(S.deltas).some((k) => S.deltas[k]), editing = false, screen = 'main';
+if (dirty) lastTouch = Date.now();
+const total = () => S.players.reduce((a, p) => a + p.score, 0);
+
+function show(id) { screen = id; ['main', 'warn', 'hist'].forEach((s) => $(s).classList.toggle('on', s === id)); }
+let toastT;
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
+
+/* ---------- beep for warning ---------- */
+let ac = null;
+function beep() {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    [0, 0.22, 0.44].forEach((t) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'triangle'; o.frequency.value = 880;
+      g.gain.setValueAtTime(0.0001, ac.currentTime + t); g.gain.exponentialRampToValueAtTime(0.35, ac.currentTime + t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + t + 0.18);
+      o.connect(g).connect(ac.destination); o.start(ac.currentTime + t); o.stop(ac.currentTime + t + 0.2);
+    });
+  } catch (e) {}
+  try { navigator.vibrate && navigator.vibrate([300, 120, 300, 120, 300]); } catch (e) {}
+}
+let wl = null;
+async function wake() { try { if ('wakeLock' in navigator && !wl && document.visibilityState === 'visible') { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => { wl = null; }); } } catch (e) {} }
+
+/* ---------- main screen ---------- */
+function renderMain() {
+  $('roundT').textContent = 'Ván ' + S.round;
+  const t = total(), el = $('total');
+  el.classList.toggle('bad', t !== 0);
+  $('totalL').textContent = t === 0 ? 'Tổng xu cả bàn' : 'Tổng đang lệch';
+  $('totalV').textContent = t === 0 ? '0 ✓' : fmt(t);
+  document.querySelectorAll('#steps button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.v === S.step));
+  $('stepIn').classList.toggle('on', ![1, 5, 10, 50].includes(S.step));
+  if (![1, 5, 10, 50].includes(S.step) && document.activeElement !== $('stepIn')) $('stepIn').value = S.step;
+  const list = $('list');
+  list.classList.toggle('edit', editing);
+  list.innerHTML = S.players.map((p) => {
+    const d = S.deltas[p.id] || 0, c = p.score > 0 ? 'up' : p.score < 0 ? 'dn' : '';
+    return '<div class="p" data-id="' + p.id + '"><div class="nm"><b>' + esc(p.name) + '</b><input class="nmIn" value="' + esc(p.name) + '" aria-label="Tên người chơi" data-act="ren"><span class="' + (d > 0 ? 'up' : d < 0 ? 'dn' : '') + '">' + (d ? fmt(d) + ' ván này' : 'chưa đổi') + '</span></div>' +
+      '<button class="pm mi" data-act="-" aria-label="Trừ ' + esc(p.name) + '">−</button><span class="sc num ' + c + '">' + fmt(p.score) + '</span><button class="pm pl" data-act="+" aria-label="Cộng ' + esc(p.name) + '">+</button>' +
+      '<button class="del" data-act="del" aria-label="Xóa ' + esc(p.name) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div>';
+  }).join('') + '<div class="add"><input id="newName" placeholder="Thêm người chơi…" aria-label="Tên người chơi mới" maxlength="20"><button class="btn" id="addBtn" style="height:48px;border-radius:14px">Thêm</button></div>';
+  $('editBtn').setAttribute('aria-pressed', editing);
+  $('editBtn').style.background = editing ? '#3A2F12' : '';
+  $('undoBtn').style.opacity = S.taps.length ? 1 : 0.4;
+  tickUI();
+}
+function tickUI() {
+  const left = dirty ? Math.max(0, IDLE - (Date.now() - lastTouch)) : 0;
+  $('cdT').textContent = dirty ? 'Tự kiểm tra sau ' + Math.ceil(left / 1000) + ' giây' : 'Chờ cộng trừ…';
+  const n = Object.keys(S.deltas).filter((k) => S.deltas[k]).length;
+  $('chT').textContent = n ? n + ' người đã đổi' : '';
+  $('barI').style.width = (dirty ? left / IDLE * 100 : 0) + '%';
+}
+function touched() { dirty = true; lastTouch = Date.now(); wake(); }
+
+function bump(id, sign) {
+  const p = S.players.find((x) => x.id === id); if (!p) return;
+  const d = sign * S.step;
+  p.score += d; S.deltas[id] = (S.deltas[id] || 0) + d;
+  S.taps.push([id, d]); if (S.taps.length > 50) S.taps.shift();
+  touched(); save(); renderMain();
+}
+function undo() {
+  const t = S.taps.pop(); if (!t) return;
+  const p = S.players.find((x) => x.id === t[0]);
+  if (p) { p.score -= t[1]; S.deltas[t[0]] = (S.deltas[t[0]] || 0) - t[1]; if (!S.deltas[t[0]]) delete S.deltas[t[0]]; }
+  dirty = Object.keys(S.deltas).some((k) => S.deltas[k]); if (dirty) lastTouch = Date.now();
+  save(); renderMain(); toast('Đã hoàn tác ' + (p ? p.name + ' ' + fmt(-t[1]) : ''));
+}
+
+function check() {
+  dirty = false;
+  if (total() !== 0) { renderWarn(); show('warn'); beep(); }
+  else commit(false);
+}
+function commit(forced) {
+  const items = S.players.filter((p) => S.deltas[p.id]).map((p) => [p.name, S.deltas[p.id]]);
+  if (!items.length) { toast('Ván này chưa có ai cộng trừ'); show('main'); renderMain(); return; }
+  const d = new Date();
+  S.history.unshift({ no: S.round, t: d.getTime(), items, sum: total(), forced });
+  if (S.history.length > 500) S.history.length = 500;
+  toast(forced ? 'Đã lưu ván ' + S.round + ' (còn lệch ' + fmt(total()) + ')' : 'Đã lưu ván ' + S.round + ', tổng bằng 0 ✓');
+  S.round++; S.deltas = {}; S.taps = [];
+  save(); show('main'); renderMain();
+}
+
+function renderWarn() {
+  const t = total();
+  $('wV').textContent = fmt(t);
+  $('wR').textContent = 'ván ' + S.round;
+  $('wl').innerHTML = S.players.map((p) => {
+    const d = S.deltas[p.id] || 0;
+    return '<div><span>' + esc(p.name) + '</span><b class="num ' + (d > 0 ? 'up' : d < 0 ? 'dn' : 'z') + '">' + (d ? fmt(d) : '0 (chưa cộng trừ?)') + '</b></div>';
+  }).join('');
+}
+
+function renderHist() {
+  const hl = $('hl');
+  if (!S.history.length) { hl.innerHTML = '<div class="empty">Chưa có ván nào được lưu.</div>'; return; }
+  hl.innerHTML = S.history.map((h) => {
+    const d = new Date(h.t), time = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' · ' + d.getDate() + '/' + (d.getMonth() + 1);
+    const sum = h.items.reduce((a, it) => a + it[1], 0);
+    return '<div class="hc' + (sum !== 0 ? ' bad' : '') + '"><div class="r"><b>Ván ' + h.no + '</b><span class="eyebrow" style="font-size:13px">' + time + '</span></div><div class="tags">' +
+      h.items.map((it) => '<span class="tag' + (it[1] < 0 ? ' dn' : '') + '">' + esc(it[0]) + ' ' + fmt(it[1]) + '</span>').join('') +
+      '</div><span class="hs">' + (sum === 0 ? 'Tổng ván: 0 ✓' : 'Lưu khi còn lệch ' + fmt(sum)) + '</span></div>';
+  }).join('');
+}
+
+/* ---------- events ---------- */
+$('list').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'addBtn') return addPlayer();
+  const row = b.closest('.p'); if (!row) return;
+  const id = +row.dataset.id, act = b.dataset.act;
+  if (act === '+') bump(id, 1);
+  else if (act === '-') bump(id, -1);
+  else if (act === 'del') {
+    const p = S.players.find((x) => x.id === id);
+    if (p && (p.score !== 0 || S.deltas[id])) { toast(p.name + ' còn ' + fmt(p.score) + ' xu, đưa về 0 rồi mới xóa được'); return; }
+    S.players = S.players.filter((x) => x.id !== id); save(); renderMain();
+  }
+});
+$('list').addEventListener('change', (e) => {
+  if (e.target.dataset.act !== 'ren') return;
+  const id = +e.target.closest('.p').dataset.id, p = S.players.find((x) => x.id === id), v = e.target.value.trim().slice(0, 20);
+  if (p && v) { p.name = v; save(); }
+});
+$('list').addEventListener('keydown', (e) => { if (e.target.id === 'newName' && e.key === 'Enter') addPlayer(); });
+function addPlayer() {
+  const v = $('newName').value.trim().slice(0, 20); if (!v) { $('newName').focus(); return; }
+  S.players.push({ id: Date.now(), name: v, score: 0 }); save(); renderMain();
+  setTimeout(() => { $('newName').focus(); }, 0);
+}
+document.querySelectorAll('#steps button').forEach((b) => b.addEventListener('click', () => { S.step = +b.dataset.v; $('stepIn').value = ''; save(); renderMain(); }));
+$('stepIn').addEventListener('input', () => { const v = Math.round(+$('stepIn').value); if (v > 0) { S.step = v; save(); document.querySelectorAll('#steps button').forEach((b) => b.setAttribute('aria-pressed', false)); $('stepIn').classList.add('on'); } });
+$('editBtn').addEventListener('click', () => { editing = !editing; renderMain(); });
+$('undoBtn').addEventListener('click', undo);
+$('histBtn').addEventListener('click', () => { renderHist(); show('hist'); });
+$('back').addEventListener('click', () => { show('main'); renderMain(); });
+$('finish').addEventListener('click', () => { if (editing) { editing = false; } check(); });
+$('fix').addEventListener('click', () => { show('main'); touched(); renderMain(); });
+$('anyway').addEventListener('click', () => commit(true));
+$('newGame').addEventListener('click', () => $('modal').classList.add('on'));
+$('mNo').addEventListener('click', () => $('modal').classList.remove('on'));
+$('mYes').addEventListener('click', () => {
+  S.players.forEach((p) => { p.score = 0; }); S.round = 1; S.deltas = {}; S.history = []; S.taps = []; dirty = false;
+  save(); $('modal').classList.remove('on'); show('main'); renderMain(); toast('Đã bắt đầu lại từ ván 1');
+});
+document.addEventListener('pointerdown', () => { if (ac && ac.state === 'suspended') ac.resume(); }, { passive: true });
+
+setInterval(() => {
+  if (screen !== 'main') return;
+  if (dirty && Date.now() - lastTouch >= IDLE && !editing && document.activeElement?.tagName !== 'INPUT') check();
+  else tickUI();
+}, 250);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wake(); });
+
+renderMain();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
